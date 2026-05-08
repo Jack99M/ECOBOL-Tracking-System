@@ -1,0 +1,69 @@
+@startuml diagrama_secuencia
+' ============================================================
+' ECOBOL - Diagrama de Secuencia: Registrar Envío
+' Generado con PlantUML (https://plantuml.com)
+' ============================================================
+
+title Diagrama de Secuencia — Registrar Envío (ECOBOL)
+
+actor Empleado
+participant "Frontend\n(SPA)" as FE
+participant "Express API\n(app.js)" as API
+participant "AuthMiddleware\n(auth.js)" as MW
+participant "EnviosController\n(enviosController.js)" as CTRL
+database "SQLite DB\n(ecobol.db)" as DB
+
+== Autenticación previa ==
+Empleado -> FE : Inicia sesión (email, password)
+FE -> API : POST /api/auth/login
+API -> DB : SELECT usuario WHERE email=?
+DB --> API : usuario + password_hash
+API --> FE : 200 { token, usuario }
+FE --> Empleado : Redirige al dashboard
+
+== Registro de Envío ==
+Empleado -> FE : Llena formulario de envío
+FE -> API : POST /api/envios\n[Authorization: Bearer <token>]
+API -> MW : verificarToken(token)
+alt Token inválido
+  MW --> API : 401 Unauthorized
+  API --> FE : 401 { error }
+  FE --> Empleado : Muestra error de sesión
+else Token válido
+  MW --> API : req.user = { id, rol, ... }
+  API -> CTRL : registrarEnvio(req, res)
+  CTRL -> CTRL : Validar campos obligatorios
+  alt Campos faltantes
+    CTRL --> FE : 400 { error: "Faltan campos" }
+  else Campos válidos
+    CTRL -> DB : SELECT COUNT(*) FROM envios
+    DB --> CTRL : count = N
+    CTRL -> CTRL : generarCodigoRastreo(N)\n→ ECO-2024-NNNNNN
+    CTRL -> CTRL : calcularFechaEstimada(tipo_servicio)
+    CTRL -> DB : INSERT INTO envios (...)
+    DB --> CTRL : lastID = id_envio
+    CTRL -> DB : INSERT INTO historial_estados\n(id_envio, estado=1, "Registrado")
+    DB --> CTRL : OK
+    CTRL --> FE : 201 { codigo_rastreo, id_envio }
+    FE --> Empleado : Muestra código de rastreo
+  end
+end
+
+== Rastreo Público ==
+actor Cliente
+Cliente -> FE : Ingresa código de rastreo
+FE -> API : GET /api/envios/rastrear/:codigo\n[sin autenticación]
+API -> DB : SELECT envio WHERE codigo_rastreo=?
+alt Código no encontrado
+  DB --> API : null
+  API --> FE : 404 { error: "No encontrado" }
+  FE --> Cliente : Muestra mensaje de error
+else Código encontrado
+  DB --> API : envio
+  API -> DB : SELECT historial WHERE id_envio=?
+  DB --> API : historial[]
+  API --> FE : 200 { envio, historial }
+  FE --> Cliente : Muestra estado y timeline
+end
+
+@enduml

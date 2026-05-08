@@ -1,0 +1,25 @@
+{
+  "name": "ecobol-backend",
+  "version": "1.0.0",
+  "description": "Sistema de Gestión de Envíos Postales - ECOBOL",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "seed": "node src/utils/seeder.js",
+    "test": "node tests/api.test.js",
+    "capturas": "node tests/capturas.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "sqlite3": "^5.1.7",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "puppeteer": "^22.0.0"
+  }
+}

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="Arial, sans-serif" font-size="13">
+  <rect width="900" height="620" fill="#f8fafc" rx="12"/>
+  <text x="450" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Diagrama de Casos de Uso — ECOBOL</text>
+
+  <!-- Sistema boundary -->
+  <rect x="220" y="60" width="480" height="520" rx="10" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="460" y="82" text-anchor="middle" font-size="12" fill="#64748b">«sistema» ECOBOL Tracking System</text>
+
+  <!-- Actores izquierda -->
+  <!-- Cliente -->
+  <circle cx="80" cy="200" r="18" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <line x1="80" y1="218" x2="80" y2="268" stroke="#0f172a" stroke-width="2"/>
+  <line x1="80" y1="235" x2="55" y2="255" stroke="#0f172a" stroke-width="2"/>
+  <line x1="80" y1="235" x2="105" y2="255" stroke="#0f172a" stroke-width="2"/>
+  <line x1="80" y1="268" x2="60" y2="295" stroke="#0f172a" stroke-width="2"/>
+  <line x1="80" y1="268" x2="100" y2="295" stroke="#0f172a" stroke-width="2"/>
+  <text x="80" y="315" text-anchor="middle" font-size="12" fill="#0f172a">Cliente</text>
+
+  <!-- Empleado -->
+  <circle cx="80" cy="400" r="18" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="80" y1="418" x2="80" y2="468" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="80" y1="435" x2="55" y2="455" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="80" y1="435" x2="105" y2="455" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="80" y1="468" x2="60" y2="495" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="80" y1="468" x2="100" y2="495" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="80" y="515" text-anchor="middle" font-size="12" fill="#1d4ed8">Empleado</text>
+
+  <!-- Admin -->
+  <circle cx="820" cy="340" r="18" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="820" y1="358" x2="820" y2="408" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="820" y1="375" x2="795" y2="395" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="820" y1="375" x2="845" y2="395" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="820" y1="408" x2="800" y2="435" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="820" y1="408" x2="840" y2="435" stroke="#7c3aed" stroke-width="2"/>
+  <text x="820" y="455" text-anchor="middle" font-size="12" fill="#7c3aed">Administrador</text>
+
+  <!-- Casos de uso -->
+  <!-- UC1 Rastrear envío -->
+  <ellipse cx="390" cy="160" rx="110" ry="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="390" y="164" text-anchor="middle" font-size="12" fill="#1e3a8a">Rastrear envío (público)</text>
+
+  <!-- UC2 Iniciar sesión -->
+  <ellipse cx="390" cy="230" rx="110" ry="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="390" y="234" text-anchor="middle" font-size="12" fill="#1e3a8a">Iniciar sesión</text>
+
+  <!-- UC3 Registrar envío -->
+  <ellipse cx="390" cy="310" rx="110" ry="28" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="390" y="314" text-anchor="middle" font-size="12" fill="#14532d">Registrar envío</text>
+
+  <!-- UC4 Actualizar estado -->
+  <ellipse cx="390" cy="385" rx="110" ry="28" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="390" y="389" text-anchor="middle" font-size="12" fill="#14532d">Actualizar estado</text>
+
+  <!-- UC5 Ver dashboard -->
+  <ellipse cx="390" cy="460" rx="110" ry="28" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="390" y="464" text-anchor="middle" font-size="12" fill="#14532d">Ver dashboard</text>
+
+  <!-- UC6 Gestionar usuarios -->
+  <ellipse cx="620" cy="310" rx="110" ry="28" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="620" y="314" text-anchor="middle" font-size="12" fill="#4c1d95">Gestionar usuarios</text>
+
+  <!-- UC7 Generar reporte -->
+  <ellipse cx="620" cy="385" rx="110" ry="28" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="620" y="389" text-anchor="middle" font-size="12" fill="#4c1d95">Generar reporte CSV</text>
+
+  <!-- UC8 Eliminar envío -->
+  <ellipse cx="620" cy="460" rx="110" ry="28" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="620" y="464" text-anchor="middle" font-size="12" fill="#4c1d95">Eliminar envío</text>
+
+  <!-- Relaciones Cliente -->
+  <line x1="98" y1="200" x2="280" y2="165" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="98" y1="210" x2="280" y2="232" stroke="#64748b" stroke-width="1.2"/>
+
+  <!-- Relaciones Empleado -->
+  <line x1="98" y1="400" x2="280" y2="232" stroke="#1d4ed8" stroke-width="1.2"/>
+  <line x1="98" y1="405" x2="280" y2="312" stroke="#1d4ed8" stroke-width="1.2"/>
+  <line x1="98" y1="410" x2="280" y2="387" stroke="#1d4ed8" stroke-width="1.2"/>
+  <line x1="98" y1="415" x2="280" y2="462" stroke="#1d4ed8" stroke-width="1.2"/>
+
+  <!-- Relaciones Admin -->
+  <line x1="802" y1="340" x2="730" y2="312" stroke="#7c3aed" stroke-width="1.2"/>
+  <line x1="802" y1="345" x2="730" y2="387" stroke="#7c3aed" stroke-width="1.2"/>
+  <line x1="802" y1="350" x2="730" y2="462" stroke="#7c3aed" stroke-width="1.2"/>
+  <!-- Admin hereda de Empleado -->
+  <line x1="500" y1="310" x2="510" y2="310" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="510" y1="310" x2="510" y2="387" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="510" y1="387" x2="500" y2="387" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- include: registrar envío incluye generar código -->
+  <line x1="500" y1="305" x2="510" y2="305" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Leyenda -->
+  <rect x="240" y="555" width="14" height="14" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="260" y="566" font-size="11" fill="#334155">Público / Empleado</text>
+  <rect x="370" y="555" width="14" height="14" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="390" y="566" font-size="11" fill="#334155">Empleado</text>
+  <rect x="470" y="555" width="14" height="14" fill="#f3e8ff" stroke="#7c3aed"/>
+  <text x="490" y="566" font-size="11" fill="#334155">Solo Administrador</text>
+</svg>

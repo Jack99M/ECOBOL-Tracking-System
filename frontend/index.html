@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOBOL - Sistema de Gestión de Envíos</title>
+  <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Pantalla 1: Login -->
+    <div id="page-login" class="page active">
+      <div class="login-container">
+        <div class="login-logo">
+          <img src="src/assets/logo.svg" alt="ECOBOL" onerror="this.style.display='none'">
+          <h1>ECOBOL</h1>
+          <p>Sistema de Gestión de Envíos Postales</p>
+        </div>
+        <form id="form-login" class="login-form">
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="login-email" placeholder="usuario@ecobol.bo" required>
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+          <div id="login-error" class="alert alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Iniciar Sesión</button>
+        </form>
+        <div class="login-footer">
+          <a href="#" onclick="showPage('rastreo-publico')">🔍 Rastrear mi paquete sin iniciar sesión</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pantalla 2: Rastreo Público -->
+    <div id="page-rastreo-publico" class="page">
+      <div class="public-header">
+        <div class="public-header-inner">
+          <h2>📦 ECOBOL - Rastreo de Envíos</h2>
+          <a href="#" onclick="showPage('login')" class="btn btn-outline btn-sm">Iniciar Sesión</a>
+        </div>
+      </div>
+      <div class="public-container">
+        <div class="rastreo-card">
+          <h3>Consulta el estado de tu envío</h3>
+          <p>Ingresa el código de rastreo que recibiste al momento del envío</p>
+          <div class="rastreo-form">
+            <input type="text" id="rastreo-codigo" placeholder="Ej: ECO-2024-000001" class="rastreo-input">
+            <button onclick="rastrearPublico()" class="btn btn-primary">Rastrear</button>
+          </div>
+          <div id="rastreo-resultado" class="hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout principal (autenticado) -->
+    <div id="layout-main" class="hidden">
+      <aside id="sidebar">
+        <div class="sidebar-logo">
+          <h2>📮 ECOBOL</h2>
+          <span id="user-role-badge" class="badge"></span>
+        </div>
+        <nav>
+          <a href="#" class="nav-item active" onclick="showMainPage('dashboard')" data-page="dashboard">
+            <span class="nav-icon">📊</span> Dashboard
+          </a>
+          <a href="#" class="nav-item" onclick="showMainPage('envios')" data-page="envios">
+            <span class="nav-icon">📦</span> Envíos
+          </a>
+          <a href="#" class="nav-item" onclick="showMainPage('nuevo-envio')" data-page="nuevo-envio">
+            <span class="nav-icon">➕</span> Nuevo Envío
+          </a>
+          <a href="#" class="nav-item" onclick="showMainPage('rastreo')" data-page="rastreo">
+            <span class="nav-icon">🔍</span> Rastreo
+          </a>
+          <a href="#" class="nav-item admin-only hidden" onclick="showMainPage('usuarios')" data-page="usuarios">
+            <span class="nav-icon">👥</span> Usuarios
+          </a>
+          <a href="#" class="nav-item admin-only hidden" onclick="showMainPage('sucursales')" data-page="sucursales">
+            <span class="nav-icon">🏢</span> Sucursales
+          </a>
+          <a href="#" class="nav-item admin-only hidden" onclick="showMainPage('reportes')" data-page="reportes">
+            <span class="nav-icon">📄</span> Reportes
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <span id="sidebar-username"></span>
+          <button onclick="logout()" class="btn btn-outline btn-sm">Salir</button>
+        </div>
+      </aside>
+
+      <main id="main-content">
+        <!-- Pantalla 3: Dashboard -->
+        <div id="page-dashboard" class="main-page active">
+          <div class="page-header">
+            <h2>Dashboard General</h2>
+            <span class="page-subtitle">Indicadores en tiempo real</span>
+          </div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h4>Envíos por Estado</h4>
+              <div id="chart-estados" class="bar-chart"></div>
+            </div>
+            <div class="chart-card">
+              <h4>Top Sucursales (Origen)</h4>
+              <div id="chart-sucursales" class="bar-chart"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Últimos Envíos</h4>
+            <table class="table" id="tabla-ultimos"></table>
+          </div>
+        </div>
+
+        <!-- Pantalla 4: Lista de Envíos -->
+        <div id="page-envios" class="main-page">
+          <div class="page-header">
+            <h2>Gestión de Envíos</h2>
+            <button onclick="showMainPage('nuevo-envio')" class="btn btn-primary">+ Nuevo Envío</button>
+          </div>
+          <div class="filters-bar">
+            <select id="filtro-estado" onchange="cargarEnvios()">
+              <option value="">Todos los estados</option>
+            </select>
+            <select id="filtro-sucursal" onchange="cargarEnvios()">
+              <option value="">Todas las sucursales</option>
+            </select>
+            <input type="date" id="filtro-desde" onchange="cargarEnvios()" placeholder="Desde">
+            <input type="date" id="filtro-hasta" onchange="cargarEnvios()" placeholder="Hasta">
+            <button onclick="limpiarFiltros()" class="btn btn-outline btn-sm">Limpiar</button>
+          </div>
+          <div class="card">
+            <table class="table" id="tabla-envios">
+              <thead>
+                <tr>
+                  <th>Código</th><th>Remitente</th><th>Destinatario</th>
+                  <th>Origen</th><th>Destino</th><th>Estado</th>
+                  <th>Fecha</th><th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-envios"></tbody>
+            </table>
+            <div id="paginacion" class="pagination"></div>
+          </div>
+        </div>
+
+        <!-- Pantalla 5: Nuevo Envío -->
+        <div id="page-nuevo-envio" class="main-page">
+          <div class="page-header">
+            <h2>Registrar Nuevo Envío</h2>
+          </div>
+          <div class="form-card">
+            <form id="form-envio" onsubmit="submitEnvio(event)">
+              <div class="form-section">
+                <h4>📤 Datos del Remitente</h4>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Nombre completo *</label>
+                    <input type="text" name="remitente_nombre" required placeholder="Nombre del remitente">
+                  </div>
+                  <div class="form-group">
+                    <label>Teléfono *</label>
+                    <input type="tel" name="remitente_telefono" required placeholder="7XXXXXXX" pattern="[0-9]{7,8}">
+                  </div>
+                  <div class="form-group form-full">
+                    <label>Dirección *</label>
+                    <input type="text" name="remitente_direccion" required placeholder="Dirección completa">
+                  </div>
+                </div>
+              </div>
+              <div class="form-section">
+                <h4>📥 Datos del Destinatario</h4>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Nombre completo *</label>
+                    <input type="text" name="destinatario_nombre" required placeholder="Nombre del destinatario">
+                  </div>
+                  <div class="form-group">
+                    <label>Teléfono *</label>
+                    <input type="tel" name="destinatario_telefono" required placeholder="7XXXXXXX" pattern="[0-9]{7,8}">
+                  </div>
+                  <div class="form-group form-full">
+                    <label>Dirección *</label>
+                    <input type="text" name="destinatario_direccion" required placeholder="Dirección completa">
+                  </div>
+                </div>
+              </div>
+              <div class="form-section">
+                <h4>📦 Detalles del Envío</h4>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Peso (kg) *</label>
+                    <input type="number" name="peso" required min="0.1" max="50" step="0.1" placeholder="0.0">
+                  </div>
+                  <div class="form-group">
+                    <label>Tipo de servicio *</label>
+                    <select name="tipo_servicio" required>
+                      <option value="">Seleccionar...</option>
+                      <option value="estandar">Estándar (7 días)</option>
+                      <option value="express">Express (3 días)</option>
+                      <option value="certificado">Certificado (10 días)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Sucursal de Origen *</label>
+                    <select name="id_sucursal_origen" id="sel-origen" required>
+                      <option value="">Seleccionar...</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Sucursal de Destino *</label>
+                    <select name="id_sucursal_destino" id="sel-destino" required>
+                      <option value="">Seleccionar...</option>
+                    </select>
+                  </div>
+                  <div class="form-group form-full">
+                    <label>Observaciones</label>
+                    <textarea name="observaciones" rows="2" placeholder="Instrucciones especiales, contenido frágil, etc."></textarea>
+                  </div>
+                </div>
+              </div>
+              <div id="envio-success" class="alert alert-success hidden"></div>
+              <div id="envio-error" class="alert alert-error hidden"></div>
+              <div class="form-actions">
+                <button type="button" onclick="showMainPage('envios')" class="btn btn-outline">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Registrar Envío</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Pantalla 6: Rastreo interno -->
+        <div id="page-rastreo" class="main-page">
+          <div class="page-header"><h2>Rastreo de Envíos</h2></div>
+          <div class="card">
+            <div class="rastreo-form">
+              <input type="text" id="rastreo-interno-codigo" placeholder="Código de rastreo ECO-XXXX-XXXXXX" class="rastreo-input">
+              <button onclick="rastrearInterno()" class="btn btn-primary">Buscar</button>
+            </div>
+            <div id="rastreo-interno-resultado" class="hidden"></div>
+          </div>
+        </div>
+
+        <!-- Pantalla 7: Usuarios (admin) -->
+        <div id="page-usuarios" class="main-page">
+          <div class="page-header">
+            <h2>Gestión de Usuarios</h2>
+            <button onclick="toggleFormUsuario()" class="btn btn-primary">+ Nuevo Usuario</button>
+          </div>
+          <div id="form-usuario-container" class="form-card hidden">
+            <form id="form-usuario" onsubmit="submitUsuario(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Nombre *</label>
+                  <input type="text" name="nombre" required>
+                </div>
+                <div class="form-group">
+                  <label>Email *</label>
+                  <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                  <label>Contraseña *</label>
+                  <input type="password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                  <label>Rol *</label>
+                  <select name="rol" required>
+                    <option value="empleado">Empleado</option>
+                    <option value="admin">Administrador</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Sucursal</label>
+                  <select name="id_sucursal" id="sel-sucursal-usuario">
+                    <option value="">Sin sucursal</option>
+                  </select>
+                </div>
+              </div>
+              <div id="usuario-error" class="alert alert-error hidden"></div>
+              <div class="form-actions">
+                <button type="button" onclick="toggleFormUsuario()" class="btn btn-outline">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Crear Usuario</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <table class="table">
+              <thead><tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Sucursal</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="tbody-usuarios"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pantalla 8: Sucursales (admin) -->
+        <div id="page-sucursales" class="main-page">
+          <div class="page-header">
+            <h2>Gestión de Sucursales</h2>
+          </div>
+          <div class="sucursales-grid" id="sucursales-grid"></div>
+        </div>
+
+        <!-- Pantalla 9: Reportes (admin) -->
+        <div id="page-reportes" class="main-page">
+          <div class="page-header"><h2>Reportes</h2></div>
+          <div class="form-card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Desde</label>
+                <input type="date" id="rep-desde">
+              </div>
+              <div class="form-group">
+                <label>Hasta</label>
+                <input type="date" id="rep-hasta">
+              </div>
+              <div class="form-group">
+                <label>Sucursal</label>
+                <select id="rep-sucursal">
+                  <option value="">Todas</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button onclick="generarReporte('json')" class="btn btn-primary">Ver Reporte</button>
+              <button onclick="generarReporte('csv')" class="btn btn-outline">Exportar CSV</button>
+              <button onclick="generarReporte('pdf')" class="btn btn-outline">Exportar PDF</button>
+            </div>
+          </div>
+          <div class="card hidden" id="reporte-resultado">
+            <table class="table">
+              <thead><tr><th>Código</th><th>Remitente</th><th>Destinatario</th><th>Peso</th><th>Servicio</th><th>Origen</th><th>Destino</th><th>Estado</th><th>Fecha</th></tr></thead>
+              <tbody id="tbody-reporte"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Modal: Detalle / Actualizar Estado -->
+    <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="modal-title">Detalle del Envío</h3>
+          <button onclick="closeModal()" class="modal-close">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="src/pages/app.js"></script>
+</body>
+</html>

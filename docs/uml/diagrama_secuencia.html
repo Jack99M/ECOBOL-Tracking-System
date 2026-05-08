@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Diagrama de Secuencia — ECOBOL</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8fafc; margin: 0; padding: 20px; }
+    h2 { text-align: center; color: #1e293b; margin-bottom: 30px; font-size: 18px; }
+    .diagram { display: flex; flex-direction: column; align-items: center; }
+    svg { background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  </style>
+</head>
+<body>
+<h2>Diagrama de Secuencia — Registrar Envío (ECOBOL)</h2>
+<div class="diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" font-family="Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="720" fill="white" rx="12"/>
+
+  <!-- ── Cabeceras participantes ── -->
+  <!-- Empleado -->
+  <rect x="30"  y="20" width="110" height="34" rx="6" fill="#1d4ed8"/>
+  <text x="85"  y="42" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Empleado</text>
+
+  <!-- Frontend -->
+  <rect x="190" y="20" width="110" height="34" rx="6" fill="#0891b2"/>
+  <text x="245" y="42" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Frontend</text>
+
+  <!-- API -->
+  <rect x="360" y="20" width="120" height="34" rx="6" fill="#ea580c"/>
+  <text x="420" y="42" text-anchor="middle" fill="white" font-weight="bold" font-size="12">API Express</text>
+
+  <!-- Middleware -->
+  <rect x="530" y="20" width="130" height="34" rx="6" fill="#7c3aed"/>
+  <text x="595" y="42" text-anchor="middle" fill="white" font-weight="bold" font-size="12">AuthMiddleware</text>
+
+  <!-- DB -->
+  <rect x="720" y="20" width="120" height="34" rx="6" fill="#16a34a"/>
+  <text x="780" y="42" text-anchor="middle" fill="white" font-weight="bold" font-size="12">SQLite DB</text>
+
+  <!-- ── Líneas de vida ── -->
+  <line x1="85"  y1="54" x2="85"  y2="680" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="245" y1="54" x2="245" y2="680" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="420" y1="54" x2="420" y2="680" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="595" y1="54" x2="595" y2="680" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="780" y1="54" x2="780" y2="680" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <!-- ── Mensaje 1: Empleado → Frontend ── -->
+  <line x1="85" y1="100" x2="238" y2="100" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="162" y="94" text-anchor="middle" font-size="11" fill="#1e293b">1. Llena formulario</text>
+
+  <!-- ── Mensaje 2: Frontend → API ── -->
+  <line x1="245" y1="130" x2="413" y2="130" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="329" y="124" text-anchor="middle" font-size="11" fill="#1e293b">2. POST /api/envios + JWT</text>
+
+  <!-- ── Mensaje 3: API → Middleware ── -->
+  <line x1="420" y1="160" x2="588" y2="160" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="504" y="154" text-anchor="middle" font-size="11" fill="#1e293b">3. verificarToken(JWT)</text>
+
+  <!-- ── Mensaje 4: Middleware → API (respuesta) ── -->
+  <line x1="595" y1="185" x2="427" y2="185" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="511" y="179" text-anchor="middle" font-size="11" fill="#7c3aed">4. token válido → user</text>
+
+  <!-- ── Caja activación API ── -->
+  <rect x="412" y="195" width="16" height="200" fill="#fde8d0" stroke="#ea580c" stroke-width="1"/>
+
+  <!-- ── Mensaje 5: validación interna ── -->
+  <rect x="380" y="200" width="120" height="22" rx="4" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="440" y="215" text-anchor="middle" font-size="10" fill="#ea580c">5. Validar campos</text>
+
+  <!-- ── Mensaje 6: API → DB ── -->
+  <line x1="428" y1="240" x2="773" y2="240" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="600" y="234" text-anchor="middle" font-size="11" fill="#1e293b">6. SELECT COUNT(*) FROM envios</text>
+
+  <!-- ── Mensaje 7: DB → API ── -->
+  <line x1="780" y1="262" x2="435" y2="262" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="607" y="256" text-anchor="middle" font-size="11" fill="#16a34a">7. count = N</text>
+
+  <!-- ── Mensaje 8: generar código ── -->
+  <rect x="380" y="272" width="120" height="22" rx="4" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="440" y="287" text-anchor="middle" font-size="10" fill="#ea580c">8. Generar ECO-YYYY-NNNNNN</text>
+
+  <!-- ── Mensaje 9: API → DB INSERT envio ── -->
+  <line x1="428" y1="312" x2="773" y2="312" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="600" y="306" text-anchor="middle" font-size="11" fill="#1e293b">9. INSERT INTO envios (...)</text>
+
+  <!-- ── Mensaje 10: DB → API lastID ── -->
+  <line x1="780" y1="334" x2="435" y2="334" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="607" y="328" text-anchor="middle" font-size="11" fill="#16a34a">10. lastID = id_envio</text>
+
+  <!-- ── Mensaje 11: API → DB INSERT historial ── -->
+  <line x1="428" y1="358" x2="773" y2="358" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="600" y="352" text-anchor="middle" font-size="11" fill="#1e293b">11. INSERT INTO historial_estados</text>
+
+  <!-- ── Mensaje 12: DB → API OK ── -->
+  <line x1="780" y1="380" x2="435" y2="380" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="607" y="374" text-anchor="middle" font-size="11" fill="#16a34a">12. OK</text>
+
+  <!-- ── Mensaje 13: API → Frontend 201 ── -->
+  <line x1="412" y1="410" x2="252" y2="410" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="332" y="404" text-anchor="middle" font-size="11" fill="#ea580c">13. 201 { codigo_rastreo }</text>
+
+  <!-- ── Mensaje 14: Frontend → Empleado ── -->
+  <line x1="245" y1="438" x2="92"  y2="438" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="168" y="432" text-anchor="middle" font-size="11" fill="#0891b2">14. Mostrar código al empleado</text>
+
+  <!-- ── Notas alt ── -->
+  <!-- Token inválido -->
+  <rect x="530" y="490" width="210" height="52" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="535" y="508" font-size="10" fill="#dc2626" font-weight="bold">  alt: token inválido</text>
+  <text x="535" y="528" font-size="10" fill="#dc2626">  Middleware → 401 Unauthorized</text>
+
+  <!-- Campos faltantes -->
+  <rect x="290" y="490" width="210" height="52" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="295" y="508" font-size="10" fill="#ca8a04" font-weight="bold">  alt: campos faltantes</text>
+  <text x="295" y="528" font-size="10" fill="#ca8a04">  Controller → 400 Bad Request</text>
+
+  <!-- ── Separador ── -->
+  <line x1="30" y1="475" x2="870" y2="475" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="450" y="488" text-anchor="middle" font-size="10" fill="#94a3b8">Flujos alternativos</text>
+
+</svg>
+</div>
+</body>
+</html>

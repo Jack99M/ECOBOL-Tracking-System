@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 860" font-family="Arial, sans-serif" font-size="12">
+  <rect width="700" height="860" fill="#f8fafc" rx="12"/>
+  <text x="350" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Diagrama de Actividades — Ciclo de Vida del Envío</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Inicio -->
+  <circle cx="350" cy="70" r="16" fill="#0f172a"/>
+  <line x1="350" y1="86" x2="350" y2="116" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Actividad: Cliente entrega paquete -->
+  <rect x="220" y="120" width="260" height="40" rx="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="350" y="145" text-anchor="middle" fill="#1e3a8a">Cliente entrega paquete en sucursal</text>
+  <line x1="350" y1="160" x2="350" y2="190" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Actividad: Empleado registra envío -->
+  <rect x="220" y="194" width="260" height="40" rx="20" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="350" y="219" text-anchor="middle" fill="#1e3a8a">Empleado registra envío en sistema</text>
+  <line x1="350" y1="234" x2="350" y2="264" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Actividad: Sistema genera código -->
+  <rect x="220" y="268" width="260" height="40" rx="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="350" y="293" text-anchor="middle" fill="#14532d">Sistema genera código de rastreo</text>
+  <line x1="350" y1="308" x2="350" y2="338" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Estado: Registrado -->
+  <rect x="240" y="342" width="220" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="350" y="365" text-anchor="middle" fill="#334155" font-weight="bold">Estado: REGISTRADO</text>
+  <line x1="350" y1="378" x2="350" y2="408" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Actividad: Despacho -->
+  <rect x="220" y="412" width="260" height="40" rx="20" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="350" y="437" text-anchor="middle" fill="#7c2d12">Paquete despachado hacia destino</text>
+  <line x1="350" y1="452" x2="350" y2="482" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Estado: En tránsito -->
+  <rect x="240" y="486" width="220" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="350" y="509" text-anchor="middle" fill="#334155" font-weight="bold">Estado: EN TRÁNSITO</text>
+  <line x1="350" y1="522" x2="350" y2="552" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Actividad: Llega a sucursal destino -->
+  <rect x="220" y="556" width="260" height="40" rx="20" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="350" y="581" text-anchor="middle" fill="#7c2d12">Paquete llega a sucursal destino</text>
+  <line x1="350" y1="596" x2="350" y2="626" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Estado: En sucursal destino -->
+  <rect x="215" y="630" width="270" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="350" y="653" text-anchor="middle" fill="#334155" font-weight="bold">Estado: EN SUCURSAL DE DESTINO</text>
+  <line x1="350" y1="666" x2="350" y2="696" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Decisión: ¿Entregado? -->
+  <polygon points="350,700 430,730 350,760 270,730" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="350" y="734" text-anchor="middle" fill="#78350f">¿Entregado?</text>
+
+  <!-- Sí → Entregado -->
+  <line x1="430" y1="730" x2="530" y2="730" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="478" y="724" text-anchor="middle" font-size="11" fill="#16a34a">Sí</text>
+  <rect x="534" y="712" width="120" height="36" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="594" y="735" text-anchor="middle" fill="#14532d" font-weight="bold">ENTREGADO</text>
+  <line x1="594" y1="748" x2="594" y2="790" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <circle cx="594" cy="800" r="12" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="594" cy="800" r="7" fill="#0f172a"/>
+
+  <!-- No → Devuelto -->
+  <line x1="270" y1="730" x2="130" y2="730" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="200" y="724" text-anchor="middle" font-size="11" fill="#dc2626">No (devuelto)</text>
+  <rect x="46" y="712" width="120" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="106" y="735" text-anchor="middle" fill="#7f1d1d" font-weight="bold">DEVUELTO</text>
+  <line x1="106" y1="748" x2="106" y2="790" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <circle cx="106" cy="800" r="12" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="106" cy="800" r="7" fill="#0f172a"/>
+
+  <!-- Leyenda -->
+  <rect x="30" y="820" width="16" height="16" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="52" y="832" font-size="11" fill="#334155">Actividad</text>
+  <rect x="140" y="820" width="16" height="16" rx="2" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="162" y="832" font-size="11" fill="#334155">Estado</text>
+  <polygon points="258,828 270,820 282,828 270,836" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="290" y="832" font-size="11" fill="#334155">Decisión</text>
+</svg>

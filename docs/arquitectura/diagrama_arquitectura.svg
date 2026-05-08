@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" font-family="Arial, sans-serif" font-size="12">
+  <rect width="900" height="580" fill="#f8fafc" rx="12"/>
+  <text x="450" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Diagrama de Arquitectura — ECOBOL (MVC + REST)</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#334155"/>
+    </marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto">
+      <path d="M8,0 L8,6 L0,3 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- ── Capa Cliente ── -->
+  <rect x="30" y="60" width="180" height="420" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="120" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">CLIENTE</text>
+  <text x="120" y="98" text-anchor="middle" font-size="10" fill="#64748b">Navegador Web</text>
+
+  <rect x="50" y="110" width="140" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="120" y="133" text-anchor="middle" fill="#1e3a8a">index.html</text>
+
+  <rect x="50" y="160" width="140" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="120" y="183" text-anchor="middle" fill="#1e3a8a">app.js (SPA)</text>
+
+  <rect x="50" y="210" width="140" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="120" y="233" text-anchor="middle" fill="#1e3a8a">main.css</text>
+
+  <text x="120" y="275" text-anchor="middle" font-size="10" fill="#64748b">Páginas:</text>
+  <text x="120" y="292" text-anchor="middle" font-size="10" fill="#334155">Login / Rastreo Público</text>
+  <text x="120" y="308" text-anchor="middle" font-size="10" fill="#334155">Dashboard / Envíos</text>
+  <text x="120" y="324" text-anchor="middle" font-size="10" fill="#334155">Nuevo Envío / Rastreo</text>
+  <text x="120" y="340" text-anchor="middle" font-size="10" fill="#334155">Usuarios / Sucursales</text>
+  <text x="120" y="356" text-anchor="middle" font-size="10" fill="#334155">Reportes</text>
+
+  <!-- ── Capa API (Express) ── -->
+  <rect x="280" y="60" width="200" height="420" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="380" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#ea580c">API REST</text>
+  <text x="380" y="98" text-anchor="middle" font-size="10" fill="#64748b">Node.js + Express</text>
+
+  <!-- Middleware -->
+  <rect x="295" y="110" width="170" height="50" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="380" y="130" text-anchor="middle" font-weight="bold" fill="#92400e">Middleware</text>
+  <text x="380" y="148" text-anchor="middle" font-size="10" fill="#92400e">JWT Auth · CORS · JSON</text>
+
+  <!-- Routes -->
+  <rect x="295" y="175" width="170" height="80" rx="6" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="380" y="193" text-anchor="middle" font-weight="bold" fill="#7c2d12">Routes</text>
+  <text x="380" y="210" text-anchor="middle" font-size="10" fill="#7c2d12">/auth  /envios</text>
+  <text x="380" y="226" text-anchor="middle" font-size="10" fill="#7c2d12">/sucursales  /usuarios</text>
+  <text x="380" y="242" text-anchor="middle" font-size="10" fill="#7c2d12">/dashboard</text>
+
+  <!-- Controllers -->
+  <rect x="295" y="270" width="170" height="100" rx="6" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="380" y="288" text-anchor="middle" font-weight="bold" fill="#7c2d12">Controllers</text>
+  <text x="380" y="306" text-anchor="middle" font-size="10" fill="#7c2d12">authController</text>
+  <text x="380" y="322" text-anchor="middle" font-size="10" fill="#7c2d12">enviosController</text>
+  <text x="380" y="338" text-anchor="middle" font-size="10" fill="#7c2d12">dashboardController</text>
+  <text x="380" y="354" text-anchor="middle" font-size="10" fill="#7c2d12">usuariosController</text>
+
+  <!-- Models -->
+  <rect x="295" y="385" width="170" height="50" rx="6" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="380" y="403" text-anchor="middle" font-weight="bold" fill="#7c2d12">Models / Schema</text>
+  <text x="380" y="421" text-anchor="middle" font-size="10" fill="#7c2d12">schema.js · seeder.js</text>
+
+  <!-- ── Capa Base de Datos ── -->
+  <rect x="560" y="60" width="200" height="420" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="660" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">BASE DE DATOS</text>
+  <text x="660" y="98" text-anchor="middle" font-size="10" fill="#64748b">SQLite (ecobol.db)</text>
+
+  <rect x="575" y="110" width="170" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="660" y="133" text-anchor="middle" fill="#14532d">sucursales</text>
+
+  <rect x="575" y="160" width="170" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="660" y="183" text-anchor="middle" fill="#14532d">estados</text>
+
+  <rect x="575" y="210" width="170" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="660" y="233" text-anchor="middle" fill="#14532d">usuarios</text>
+
+  <rect x="575" y="260" width="170" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="660" y="283" text-anchor="middle" fill="#14532d">envios</text>
+
+  <rect x="575" y="310" width="170" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="660" y="333" text-anchor="middle" fill="#14532d">historial_estados</text>
+
+  <text x="660" y="385" text-anchor="middle" font-size="10" fill="#64748b">WAL mode · Foreign Keys</text>
+  <text x="660" y="400" text-anchor="middle" font-size="10" fill="#64748b">Async wrappers (Promise)</text>
+
+  <!-- ── Flechas ── -->
+  <!-- Cliente → API -->
+  <line x1="210" y1="270" x2="278" y2="270" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="244" y="262" text-anchor="middle" font-size="10" fill="#334155">HTTP/REST</text>
+  <line x1="278" y1="290" x2="210" y2="290" stroke="#334155" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="244" y="308" text-anchor="middle" font-size="10" fill="#334155">JSON</text>
+
+  <!-- API → DB -->
+  <line x1="480" y1="270" x2="558" y2="270" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="519" y="262" text-anchor="middle" font-size="10" fill="#334155">SQL</text>
+  <line x1="558" y1="290" x2="480" y2="290" stroke="#334155" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="519" y="308" text-anchor="middle" font-size="10" fill="#334155">Rows</text>
+
+  <!-- ── Estilo arquitectónico ── -->
+  <rect x="30" y="500" width="840" height="60" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="450" y="522" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Estilo Arquitectónico: MVC (Model-View-Controller) + API REST</text>
+  <text x="450" y="542" text-anchor="middle" font-size="11" fill="#64748b">Frontend SPA desacoplado · Backend stateless · Autenticación JWT · Persistencia SQLite</text>
+</svg>
